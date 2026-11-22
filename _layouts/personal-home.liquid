@@ -32,7 +32,24 @@
       <p>At <a href="https://c3i.ee.tsinghua.edu.cn/">Tsinghua C3I Lab</a>, I'm advised by <a href="https://www.stingning.cn/">Ning Ding</a> and <a href="https://web.ee.tsinghua.edu.cn/zhoubowen/en/index.htm">Bowen Zhou</a>. Previously, I was fortunate to be mentored by <a href="https://sites.google.com/view/alexmlamb">Alex Lamb</a>.</p>
       <div class="social"><a href="https://scholar.google.com/citations?user=1sPA9NoAAAAJ">Google Scholar</a><a href="https://github.com/yks23">GitHub</a><a href="https://kaiseny.net/publications/">Publications</a><a href="https://kaiseny.net/projects/">Projects</a><a href="https://kaiseny.net/news/">News</a></div>
     </div>
-    <figure><img src="/assets/img/kaisen.jpg" alt="Kaisen Yang presenting research at a poster session"></figure>
+    <figure id="profile-photo">
+      <script>
+        {
+          const portraits = [
+            { src: '/assets/img/kaisen.jpg', alt: 'Kaisen Yang presenting research at a poster session' },
+            { src: '/assets/img/kaisen-speaking.jpg', alt: 'Kaisen Yang speaking at Tsinghua University' }
+          ];
+          const portrait = portraits[Math.floor(Math.random() * portraits.length)];
+          const photo = document.createElement('img');
+          photo.alt = portrait.alt;
+          photo.width = 224;
+          photo.height = 310;
+          photo.src = portrait.src;
+          document.getElementById('profile-photo').appendChild(photo);
+        }
+      </script>
+      <noscript><img src="/assets/img/kaisen.jpg" alt="Kaisen Yang presenting research at a poster session" width="224" height="310"></noscript>
+    </figure>
   </section>
   <section id="publications" class="publications">
     <h2>Selected Publications</h2>
