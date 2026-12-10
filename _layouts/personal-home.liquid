@@ -37,7 +37,9 @@
         {
           const portraits = [
             { src: '/assets/img/kaisen.jpg', alt: 'Kaisen Yang presenting research at a poster session' },
-            { src: '/assets/img/kaisen-speaking.jpg', alt: 'Kaisen Yang speaking at Tsinghua University' }
+            { src: '/assets/img/kaisen-speaking.jpg', alt: 'Kaisen Yang speaking at Tsinghua University' },
+            { src: '/assets/img/kaisen-sydney-seated.jpg', alt: 'Kaisen Yang beside the Sydney Opera House' },
+            { src: '/assets/img/kaisen-sydney-harbour.jpg', alt: 'Kaisen Yang overlooking Sydney Harbour' }
           ];
           const portrait = portraits[Math.floor(Math.random() * portraits.length)];
           const photo = document.createElement('img');
@@ -51,9 +53,17 @@
       <noscript><img src="/assets/img/kaisen.jpg" alt="Kaisen Yang presenting research at a poster session" width="224" height="310"></noscript>
     </figure>
   </section>
+  <section id="news" class="publications">
+    <h2>News</h2>
+    <ul>
+      <li><span class="venue">Dec 10, 2026</span>Awarded the <strong>Zhong Shimo Scholarship (钟士模奖学金)</strong>, the highest honor for undergraduates in the Department of Computer Science and Technology, Tsinghua University.</li>
+    </ul>
+    <a class="others" href="/news/">All news ↗</a>
+  </section>
   <section id="publications" class="publications">
     <h2>Selected Publications</h2>
     <ul>
+      <li><a href="https://lab.einsia.ai/insightpro">InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research</a><span class="venue">Preprint, 2026</span></li>
       <li><a href="https://yks23.github.io/info-gain-sampler/">Improving Sampling for Masked Diffusion Models via Information Gain</a><span class="venue">ICML 2026</span></li>
       <li><a href="https://lab.einsia.ai/ai4ai/">AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for Recursive Self-Improvement</a><span class="venue">Preprint, 2026</span></li>
       <li><a href="https://lab.einsia.ai/frontier-eng/">Frontier-Eng: Benchmarking Self-Evolving Agents on Real-World Engineering Tasks with Generative Optimization</a><span class="venue">NeurIPS 2026</span></li>
