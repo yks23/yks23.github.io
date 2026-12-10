@@ -1,0 +1,60 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const base = process.argv[2] || 'http://127.0.0.1:8769';
+(async () => {
+  const browser = await chromium.launch({headless:true,channel:'chrome'});
+  try {
+    for(const width of [390,768,1440]) {
+      const page=await browser.newPage({viewport:{width,height:1000}}), errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      await page.goto(base+'/analysis/');
+      await page.waitForSelector('#rows tr');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+      await page.locator('#direction').selectOption('robotics');
+      await page.waitForSelector('#rows tr');
+      const id=await page.locator('[data-save]').first().getAttribute('data-save');
+      await page.locator('[data-save]').first().click();
+      assert.equal(await page.locator('#saved-count').innerText(),'1');
+      await page.locator('[data-tab="saved"]').click();
+      assert.equal(await page.locator('#rows tr').count(),1);
+      await page.reload();
+      await page.waitForSelector('#rows tr');
+      assert.equal(await page.locator('[data-save]').first().getAttribute('data-save'),id);
+      await page.locator('[data-open]').first().click();
+      assert.equal(await page.locator('#paper-dialog').evaluate(d=>d.open),true);
+      assert.ok((await page.locator('#dialog-arxiv').getAttribute('href')).includes(id));
+      await page.locator('#close-dialog').click();
+      await page.locator('[data-tab="papers"]').click();
+      await page.locator('#search').fill('no-match-xyz-123456789');
+      await page.waitForSelector('#empty:not([hidden])');
+      await page.locator('#reset').click();
+      await page.waitForSelector('#rows tr');
+      const downloadPromise=page.waitForEvent('download');
+      await page.locator('#export').click();
+      assert.match((await downloadPromise).suggestedFilename(),/research-radar.*csv/);
+      await page.locator('[data-tab="reports"]').click();
+      await page.waitForSelector('#rows tr');
+      assert.equal(await page.locator('#sort').inputValue(),'date');
+      assert.equal(await page.locator('#lab-links a').count(),9);
+      await page.locator('#lab-filter').selectOption('Qwen');
+      await page.waitForSelector('#rows tr');
+      assert.ok((await page.locator('#rows').innerText()).includes('Qwen'));
+      await page.screenshot({path:`/tmp/analysis-reports-${width}.png`,fullPage:false});
+      await page.locator('[data-tab="papers"]').click();
+      await page.locator('#direction').selectOption('robotics');
+      await page.locator('#sort').selectOption('citations');
+      await page.locator('[data-days="90"]').click();
+      await page.screenshot({path:`/tmp/analysis-papers-${width}.png`,fullPage:false});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+      assert.deepEqual(errors,[]);
+      await page.close();
+      console.log(`PASS ${width}px: filtering, saved state, details, report timeline, export, overflow`);
+    }
+    const page=await browser.newPage();
+    await page.route('**/assets/data/analysis.json',route=>route.fulfill({status:503,body:'unavailable'}));
+    await page.goto(base+'/analysis/');
+    await page.waitForSelector('#retry');
+    console.log('PASS unavailable-data recovery state');
+    await page.close();
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
