@@ -46,7 +46,7 @@
     const [from,to]=range(), query=$('search').value.trim().toLowerCase().replace(/^https?:\/\/arxiv.org\/(abs|pdf)\//,'').replace(/\.pdf$/,'');
     $('message').textContent=!from||!to?'请选择完整的日期范围。':from>to?'开始日期不能晚于结束日期。':'';
     const dir=$('direction').value, lab=$('lab-filter').value, sort=$('sort').value;
-    ranked=data.papers.filter(p=> (tab==='reports'||!p.report_only) && p.date>=from && p.date<=to && (!$('verified').checked || p.date_source==='arXiv v1') &&
+    ranked=data.papers.filter(p=> (tab!=='papers'||!p.report_only) && p.date>=from && p.date<=to && (!$('verified').checked || p.date_source==='arXiv v1') &&
       (tab==='reports' ? data.reports.includes(p.id) && (lab==='all'||p.labs.includes(lab)) : dir==='all'||p.directions.includes(dir)));
     const compare = sort==='date' ? (a,b)=>b.date.localeCompare(a.date)||b.citations-a.citations : sort==='rate' ? (a,b)=>rate(b)-rate(a)||b.citations-a.citations : sort==='delta' ? (a,b)=>(delta(b)??-Infinity)-(delta(a)??-Infinity)||b.citations-a.citations : (a,b)=>b.citations-a.citations||b.date.localeCompare(a.date);
     ranked.sort(compare);
