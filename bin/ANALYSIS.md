@@ -1,5 +1,17 @@
 # Research Radar
 
+## Current route
+
+`/analysis` now redirects (HTTP 302) to the existing externally hosted radar:
+https://allergy-concentrate-progress-scientific.trycloudflare.com/
+
+Cloudflare Pages reads the root `_redirects` file, included in the Jekyll build.
+`analysis/index.html` provides a fallback for hosts without Pages redirect support.
+The implementation below is retained as inactive source; no refresh job is enabled.
+The destination is a temporary tunnel and must be updated if its hostname changes.
+
+## Archived implementation
+
 The static application lives at `/analysis/`. It shares the existing Pages deployment;
 it does not require a server, browser API credentials, or a new DNS record.
 
