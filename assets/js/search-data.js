@@ -105,6 +105,9 @@ ninja.data = [{
           section: "News",},{id: "news-awarded-the-zhong-shimo-scholarship-钟士模奖学金-the-highest-honor-for-undergraduates-in-the-department-of-computer-science-and-technology-tsinghua-university",
           title: 'Awarded the Zhong Shimo Scholarship (钟士模奖学金), the highest honor for undergraduates in the...',
           description: "",
+          section: "News",},{id: "news-our-paper-on-aaarena-was-accepted-to-trust4rsi-agent-a-workshop-at-aaai-2027",
+          title: 'Our paper on AAArena was accepted to Trust4RSI-Agent, a workshop at AAAI 2027....',
+          description: "",
           section: "News",},{id: "projects-browserbc",
           title: 'BrowserBC',
           description: "BrowserBC distills successful human browser trajectories into reusable skills, helping web agents solve tasks with higher success rates and fewer interactions.",
@@ -132,7 +135,7 @@ ninja.data = [{
               window.location.href = "/projects/05-embodiedevo/";
             },},{id: "projects-aaarena",
           title: 'AAArena',
-          description: "A long-running game-agent competition for studying heuristic learning.",
+          description: "A long-running game-agent competition for studying heuristic learning. Trust4RSI-Agent, AAAI 2027 Workshop.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/06-aaarena/";
             },},{id: "projects-world-models-39-last-exam-in-physics",
