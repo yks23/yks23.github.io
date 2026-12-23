@@ -8,6 +8,12 @@ h1,h2,.small-name{color:var(--forest)}
 nav a,h1 span{color:#5a6b5c}
 a:hover{color:#254536}
 .motto,.quiet-note{color:#64735a}
+.honors{border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--muted)}
+.honors summary{cursor:pointer;padding:13px 0}
+.honors summary:hover,.honors summary:focus-visible{color:var(--forest)}
+.honors summary span{margin-left:1em}
+.honors ul{list-style:none;margin:0;padding:0 0 18px;max-width:48em}
+.honors li+li{margin-top:6px}
 .paper-subtitle{color:#60665f}
 .invitation{color:var(--forest)}
 footer{color:#697467}
