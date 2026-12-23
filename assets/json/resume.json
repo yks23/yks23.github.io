@@ -63,11 +63,6 @@
       "releaseDate": "ArXiv2025",
       "url": "https://arxiv.org/abs/2509.23582"
     }, 
-    {
-      "name": "Explore-Execute Chain: Towards an Efficient Structured Reasoning Paradigm",
-      "releaseDate": "Arxiv2025",
-      "url": "https://arxiv.org/abs/2509.23946"
-    },
    {
       "name": "BiMaCoSR: Binary One-Step Diffusion Model Leveraging Flexible Matrix Compression for Real Super-Resolution",
       "releaseDate": "ICML2025",
