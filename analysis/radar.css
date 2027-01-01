@@ -1,4 +1,8 @@
 body{background:white}
+#focus{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+#focus button{font-size:13px;padding:5px 10px}
+#focus button[aria-pressed=true]{background:var(--green);color:white}
+@media(max-width:650px){#chart .tile{flex-basis:42%;padding:8px 4px}}
 #daily label{color:#536359;font-size:13px}
 #daily input:not(#find),#daily select{background:white;border:1px solid var(--line);border-radius:5px;color:var(--ink);height:40px;padding:0 8px}
 #span{width:63px}

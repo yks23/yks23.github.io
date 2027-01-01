@@ -1,6 +1,41 @@
 (() => {
   const base = 'https://raw.githubusercontent.com/yks23/yks23.github.io/radar-data/';
-  let mode = 'flow', dates, rows, titles, ranked = [], limit = 50;
+  let mode = 'topics', dates, rows, titles, ranked = [], limit = 50;
+  const tracks = {
+    'Coding': /\bcod(?:ing|e generation|e repair|e agent)|software (?:engineering|development|agent)|swe bench|repository level/,
+    'Web / GUI': /\b(?:browser|web|gui|computer use|desktop|mobile agent|ui agent)\b/,
+    '工具调用': /\b(?:tool[s]?|function calling|mcp|model context protocol)\b/,
+    '记忆': /\b(?:memor(?:y|ies)|long term context|context engineering|persistent context)\b/,
+    '多智能体': /\b(?:multi ?agent|agent collaboration|agent coordination|agent teams|agent to agent)\w*/,
+    '规划与推理': /\b(?:planning|reasoning|task decomposition|long horizon|reflection)\b/,
+    '安全': /\b(?:safety|security|prompt injection|attack|jailbreak|guardrail|red teaming)\w*/,
+    '科研智能体': /scientific (?:discovery|research)|research agent|ai scientist|automated research|deep research/
+  };
+  const broad = /^(?:(?:large |small )?language models?(?: \(llms?\))?|llms?|ai|artificial intelligence|machine learning|generative ai|agentic(?: ai)?|(?:(?:ai|llm|llm-based|autonomous|language model|intelligent|language) )?agents?)$/i;
+  let focus = 'LLM Agent';
+  function classify(p) {
+    const text = [p[1],...p[3]].join(' | ').toLowerCase().replace(/[-‐‑–]/g,' ');
+    const sub = Object.keys(tracks).filter(t=>tracks[t].test(text));
+    const explicit = /\b(?:(?:llm|language model|language|coding|code|gui|browser|web|computer use|research|software engineering|tool using) agents?|agentdojo|webarena|swe agent)\b/.test(text);
+    const technical = /\b(?:llms?|language models?|gpt|vlms?|benchmarks?|workflows?|orchestration|tool use|self evolution|reinforcement learning)\b/.test(text)
+      || sub.some(t=>!['安全','多智能体'].includes(t));
+    const agent = !/principal agent/.test(text) && (explicit ||
+      (technical && /\b(?:agentic|(?:ai|llm based|autonomous) agents?)\b/.test(text)) ||
+      (/\b(?:llms?|language models?|gpt|vlms?)\b/.test(text) && /\b(?:multi)?agents?\b/.test(text)));
+    p[5] = agent ? ['LLM Agent',...sub] : [];
+    p[6] = p[3].filter(k=>!broad.test(k) && !/^(autonomous ai agents?|ai governance|ai ethics|artificial consciousness|superintelligence)$/.test(k));
+  }
+  for (const track of [focus,...Object.keys(tracks),'全部 AI']) {
+    const btn = node('button','',track);
+    btn.setAttribute('aria-pressed',track===focus);
+    btn.onclick=()=>{
+      focus=track;
+      for(const item of $('focus').children) item.setAttribute('aria-pressed',item===btn);
+      $('find').value='';
+      compute();
+    };
+    $('focus').append(btn);
+  }
   const byCount = (a,b) => b[1]-a[1];
   const label = k => typeof k === 'number' ? titles[k] || 'OpenAlex W' + k : k;
   const link = (id, title) => {
@@ -27,6 +62,7 @@
       const data = Object.assign({}, ...parts);
       titles = await get('titles.json');
       if (meta.dates.some(d=>!data[d])) throw Error('Missing dates');
+      for(const group of Object.values(data)) group.forEach(classify);
       rows = data;
       dates = meta.dates;
       $('updated').textContent = 'OpenAlex · ' + meta.updated + ' 更新';
@@ -39,7 +75,7 @@
     }
   }
   function keys(p) {
-    return mode === 'flow' ? p[4] : $('dimension').value === 'topic' ? [p[2]] : p[3];
+    return mode === 'flow' ? p[4] : $('dimension').value === 'topic' ? [p[2]] : focus==='全部 AI' ? p[3] : p[6];
   }
   function count(group, extract) {
     const map = new Map();
@@ -55,7 +91,7 @@
     const n = Math.max(1,Math.min(max,Math.floor(+$('span').value)));
     $('span').value = n;
     $('until').value = dates[start];
-    const windowAt = i => dates.slice(i,i+n).flatMap(d=>rows[d]);
+    const windowAt = i => dates.slice(i,i+n).flatMap(d=>rows[d]).filter(p=>focus==='全部 AI'||p[5].includes(focus));
     now = windowAt(start);
     prev = windowAt(start+n);
     const period = i => dates[i+n-1] + ' 至 ' + dates[i];
@@ -63,7 +99,7 @@
     const info = $('metrics');
     info.replaceChildren();
     const covered = now.filter(p=>p[4].length).length;
-    for (const [title,v] of [['AI 新论文',now.length.toLocaleString()],['上期论文',prev.length.toLocaleString()],
+    for (const [title,v] of [['本期论文',now.length.toLocaleString()],['上期论文',prev.length.toLocaleString()],
       ['可追溯引用',now.reduce((sum,p)=>sum+p[4].length,0).toLocaleString()],
       ['参考文献覆盖率',now.length ? (100*covered/now.length).toFixed(1)+'%' : '—']]) {
       const metric = node('div','',title);
@@ -188,7 +224,7 @@
     const box=$('daily-list');
     box.replaceChildren();
     const head=node('div','flowrow labels');
-    for(const title of [mode==='flow'?'被引用的论文':'研究热点','本期','上期','变化']) head.append(node('span','',title));
+    for(const title of [mode==='flow'?'被引用的论文':'研究热点','本期','上期',order==='gain'?'净增':'变化']) head.append(node('span','',title));
     box.append(head);
     if(!top.length) box.append(node('p','','本期没有匹配结果。'));
     top.slice(0,limit).forEach((row,i)=>{
@@ -196,7 +232,7 @@
       const detail=node('details','entry'), summary=node('summary','flowrow');
       const name=node('span','work',label(key));
       name.prepend(node('span','ordinal',i+1));
-      const delta = !b?'新出现':(v>b?'+':'')+((v-b)*100/b).toFixed(0)+'%';
+      const delta = order==='gain' ? (v>b?'+':'')+(v-b) : !b?'新出现':(v>b?'+':'')+((v-b)*100/b).toFixed(0)+'%';
       summary.append(name,node('b','',v),node('span','',b),node('span',v>=b?'up':'down',delta));
       const bar=node('div','volume');
       bar.style.width=(100*v/peak)+'%';
