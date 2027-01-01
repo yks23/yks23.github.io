@@ -2,13 +2,10 @@
 
 ## Current route
 
-`/analysis` now redirects (HTTP 302) to the existing externally hosted radar:
-https://allergy-concentrate-progress-scientific.trycloudflare.com/
-
-Cloudflare Pages reads the root `_redirects` file, included in the Jekyll build.
-`analysis/index.html` provides a fallback for hosts without Pages redirect support.
-The implementation below is retained as inactive source; no refresh job is enabled.
-The destination is a temporary tunnel and must be updated if its hostname changes.
+`/analysis/` serves the static OpenAlex leaderboard in `analysis/`.
+It queries on demand, caching each UTC date/window/field in session storage.
+Refresh bypasses the session cache. Only the 90-day AI view falls back to
+`analysis/snapshot.json` (date and results); the archive scripts below do not update it.
 
 ## Archived implementation
 

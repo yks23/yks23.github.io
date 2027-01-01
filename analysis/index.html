@@ -2,11 +2,42 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://allergy-concentrate-progress-scientific.trycloudflare.com/">
-  <title>Research Radar</title>
-  <script>window.location.replace('https://allergy-concentrate-progress-scientific.trycloudflare.com/');</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Research Radar | Kaisen Yang</title>
+  <link rel="stylesheet" href="/assets/css/analysis.css">
+  <link rel="stylesheet" href="/analysis/radar.css">
+  <script defer src="/assets/js/analysis-icons.js"></script>
+  <script defer src="/analysis/radar.js"></script>
 </head>
-<body><p><a href="https://allergy-concentrate-progress-scientific.trycloudflare.com/">打开论文雷达</a></p></body>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Kaisen Yang<span>/</span><strong>Research Radar</strong></a>
+    <a class="home-link" href="https://openalex.org/works" target="_blank" rel="noopener">OpenAlex <i data-lucide="external-link"></i></a>
+  </header>
+  <main>
+    <div class="heading"><h1>论文引用榜</h1><span id="status" role="status"></span></div>
+    <div class="toolbar">
+      <div id="windows" role="group" aria-label="发表时间">
+        <button data-days="7">7 天</button><button data-days="30">30 天</button>
+        <button data-days="90" aria-pressed="true">90 天</button><button data-days="180">180 天</button><button data-days="365">1 年</button>
+      </div>
+      <select id="field" aria-label="研究方向">
+        <option value="ai">人工智能</option><option value="llm">大语言模型</option>
+        <option value="agents">智能体</option><option value="robot">机器人</option>
+        <option value="vision">计算机视觉</option><option value="all">全部领域</option>
+      </select>
+      <label class="search"><i data-lucide="search"></i><input id="query" type="search" aria-label="榜内搜索" placeholder="榜内搜索标题或 DOI"></label>
+      <button id="refresh" title="刷新榜单" aria-label="刷新榜单"><i data-lucide="refresh-cw"></i></button>
+    </div>
+    <p id="dates"></p>
+    <p id="notice" role="alert" hidden></p>
+    <div class="rank labels"><span>排名</span><span>论文 · 发表日期</span><span>累计引用</span></div>
+    <ol id="ranking"></ol>
+    <p id="empty" hidden>榜内没有匹配的论文。</p>
+    <details><summary>统计口径</summary>
+      <p>按 OpenAlex 发表日期（UTC，含首尾两日）筛选文章、预印本与综述，排除已撤稿记录。按累计被引次数取前 100 条，不是窗口内新增引用。不同版本的日期可能晚于首次公开时间，引用量可能包含早期版本的引用。</p>
+      <p>人工智能使用 OpenAlex 主主题的 AI 子领域，计算机视觉使用计算机视觉与模式识别子领域。大语言模型、智能体和机器人按英文标题关键词独立检索。搜索只筛选当前榜单，保留原排名。</p>
+    </details>
+  </main>
+</body>
 </html>
