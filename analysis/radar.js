@@ -110,4 +110,3 @@ $('field').onchange = () => load();
 $('query').oninput = () => { if (papers.length) render(); };
 $('refresh').onclick = () => load(true);
 window.lucide?.createIcons();
-load();

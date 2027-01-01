@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/analysis/radar.css">
   <script defer src="/assets/js/analysis-icons.js"></script>
   <script defer src="/analysis/radar.js"></script>
+  <script defer src="/analysis/flow.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -15,7 +16,32 @@
     <a class="home-link" href="https://openalex.org/works" target="_blank" rel="noopener">OpenAlex <i data-lucide="external-link"></i></a>
   </header>
   <main>
-    <div class="heading"><h1>论文引用榜</h1><span id="status" role="status"></span></div>
+    <div class="heading"><h1>论文雷达</h1><span id="updated" class="snapshot"></span></div>
+    <nav class="tabs" aria-label="榜单">
+      <button class="active" aria-pressed="true" data-mode="flow">引用流向</button>
+      <button aria-pressed="false" data-mode="topics">研究热点</button>
+      <button aria-pressed="false" data-mode="most">累计引用</button>
+    </nav>
+    <section id="daily">
+      <div class="toolbar">
+        <label>截至 <input type="date" id="until"></label>
+        <label>窗口 <input type="number" min="1" max="30" value="30" id="span"> 天</label>
+        <select id="dimension" hidden aria-label="统计维度"><option value="keyword">关键词</option><option value="topic">研究领域</option></select>
+        <select id="sort" aria-label="排序"><option value="volume">本期最多</option><option value="gain">净增最多</option><option value="rate">增长最快</option><option value="new">本期新出现</option></select>
+        <label class="search"><i data-lucide="search"></i><input id="find" type="search" placeholder="筛选榜单" aria-label="筛选榜单"></label>
+      </div>
+      <p id="period" role="status">正在加载 AI 论文…</p>
+      <button id="retry" hidden>重新加载</button>
+      <div id="metrics"></div>
+      <div id="chart"></div>
+      <div id="daily-list"></div>
+      <details><summary>数据范围与统计口径</summary>
+        <p>每日按 OpenAlex 发表日（UTC）统计人工智能主子领域文章、预印本和综述，不含撤稿。最近几日常有收录延迟。引用流向是本期论文指向某项工作的去重论文数，不是数据库计数器的变化。</p>
+        <p>关键词和主主题按论文计数，可多选归类。净增为本期减上期；增长率排序要求上期至少 5 篇；新出现指上期为零且本期至少 3 篇。主题下的核心文献按该组论文的引用次数排序。</p>
+      </details>
+    </section>
+    <section id="most" hidden>
+    <span id="status" role="status"></span>
     <div class="toolbar">
       <div id="windows" role="group" aria-label="发表时间">
         <button data-days="7">7 天</button><button data-days="30">30 天</button>
@@ -38,6 +64,7 @@
       <p>按 OpenAlex 发表日期（UTC，含首尾两日）筛选文章、预印本与综述，排除已撤稿记录。按累计被引次数取前 100 条，不是窗口内新增引用。不同版本的日期可能晚于首次公开时间，引用量可能包含早期版本的引用。</p>
       <p>人工智能使用 OpenAlex 主主题的 AI 子领域，计算机视觉使用计算机视觉与模式识别子领域。大语言模型、智能体和机器人按英文标题关键词独立检索。搜索只筛选当前榜单，保留原排名。</p>
     </details>
+    </section>
   </main>
 </body>
 </html>

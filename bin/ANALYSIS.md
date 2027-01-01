@@ -2,7 +2,15 @@
 
 ## Current route
 
-`/analysis/` serves the static OpenAlex leaderboard in `analysis/`.
+`/analysis/` serves the static OpenAlex dashboard in `analysis/`.
+The daily workflow runs at 01:17 UTC. Run `python bin/radar_daily.py DIR`
+against a checkout of radar-data. It refreshes the past 7 completed UTC dates
+and older dates weekly. Each compact row contains the numeric OpenAlex work ID,
+title, primary topic, keywords and referenced IDs. The browser loads 60 days
+of weekly bundles to compare consecutive periods of 1–30 days. Raw daily files
+remain on the data branch. A failed run does not publish partial results.
+
+The separate cumulative leaderboard uses the following policy:
 It queries on demand, caching each UTC date/window/field in session storage.
 Refresh bypasses the session cache. Only the 90-day AI view falls back to
 `analysis/snapshot.json` (date and results); the archive scripts below do not update it.
