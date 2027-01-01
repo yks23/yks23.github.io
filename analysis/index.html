@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/analysis/radar.css">
   <script defer src="/assets/js/analysis-icons.js"></script>
   <script defer src="/analysis/radar.js"></script>
-  <script defer src="/analysis/flow.js"></script>
+  <script defer src="/analysis/flow.js?v=agent1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -18,16 +18,17 @@
   <main>
     <div class="heading"><h1>论文雷达</h1><span id="updated" class="snapshot"></span></div>
     <nav class="tabs" aria-label="榜单">
-      <button class="active" aria-pressed="true" data-mode="flow">引用流向</button>
-      <button aria-pressed="false" data-mode="topics">研究热点</button>
+      <button class="active" aria-pressed="true" data-mode="topics">研究热点</button>
+      <button aria-pressed="false" data-mode="flow">引用流向</button>
       <button aria-pressed="false" data-mode="most">累计引用</button>
     </nav>
     <section id="daily">
+      <div id="focus" role="group" aria-label="论文方向"></div>
       <div class="toolbar">
         <label>截至 <input type="date" id="until"></label>
         <label>窗口 <input type="number" min="1" max="30" value="30" id="span"> 天</label>
-        <select id="dimension" hidden aria-label="统计维度"><option value="keyword">关键词</option><option value="topic">研究领域</option></select>
-        <select id="sort" aria-label="排序"><option value="volume">本期最多</option><option value="gain">净增最多</option><option value="rate">增长最快</option><option value="new">本期新出现</option></select>
+        <select id="dimension" aria-label="统计维度"><option value="keyword">关键词</option><option value="topic">研究领域</option></select>
+        <select id="sort" aria-label="排序"><option value="volume">本期最多</option><option value="gain" selected>净增最多</option><option value="rate">增长最快</option><option value="new">本期新出现</option></select>
         <label class="search"><i data-lucide="search"></i><input id="find" type="search" placeholder="筛选榜单" aria-label="筛选榜单"></label>
       </div>
       <p id="period" role="status">正在加载 AI 论文…</p>
@@ -36,6 +37,7 @@
       <div id="chart"></div>
       <div id="daily-list"></div>
       <details><summary>数据范围与统计口径</summary>
+        <p>Agent 榜根据标题和 OpenAlex 关键词识别语言模型智能体，细分方向可重叠。关键词榜略去 AI、LLM、Agent 等泛词。引用流向按发出引用的新论文筛选，被引文献不限领域。分类可能有遗漏或误判。</p>
         <p>每日按 OpenAlex 发表日（UTC）统计人工智能主子领域文章、预印本和综述，不含撤稿。最近几日常有收录延迟。引用流向是本期论文指向某项工作的去重论文数，不是数据库计数器的变化。</p>
         <p>关键词和主主题按论文计数，可多选归类。净增为本期减上期；增长率排序要求上期至少 5 篇；新出现指上期为零且本期至少 3 篇。主题下的核心文献按该组论文的引用次数排序。</p>
       </details>
@@ -49,7 +51,7 @@
       </div>
       <select id="field" aria-label="研究方向">
         <option value="ai">人工智能</option><option value="llm">大语言模型</option>
-        <option value="agents">智能体</option><option value="robot">机器人</option>
+        <option value="agents" selected>智能体</option><option value="robot">机器人</option>
         <option value="vision">计算机视觉</option><option value="all">全部领域</option>
       </select>
       <label class="search"><i data-lucide="search"></i><input id="query" type="search" aria-label="榜内搜索" placeholder="榜内搜索标题或 DOI"></label>
