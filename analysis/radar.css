@@ -1,4 +1,5 @@
 body{background:white}
+@media(max-width:520px){main nav.tabs{gap:10px;flex-wrap:wrap;font-size:13px}}
 #focus{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
 #focus button{font-size:13px;padding:5px 10px}
 #focus button[aria-pressed=true]{background:var(--green);color:white}
